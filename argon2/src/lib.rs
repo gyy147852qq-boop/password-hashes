@@ -190,7 +190,10 @@ pub(crate) const SYNC_POINTS: usize = 4;
 /// To generate reference block positions
 const ADDRESSES_IN_BLOCK: usize = 128;
 
-#[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), target_feature = "sse2"))]
+#[cfg(all(
+    any(target_arch = "x86", target_arch = "x86_64"),
+    target_feature = "sse2"
+))]
 cpufeatures::new!(avx2_cpuid, "avx2");
 
 /// Argon2 context.
@@ -215,7 +218,10 @@ pub struct Argon2<'key> {
     /// Key array
     secret: Option<&'key [u8]>,
 
-    #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), target_feature = "sse2"))]
+    #[cfg(all(
+        any(target_arch = "x86", target_arch = "x86_64"),
+        target_feature = "sse2"
+    ))]
     cpu_feat_avx2: avx2_cpuid::InitToken,
 }
 
@@ -244,7 +250,10 @@ impl<'key> Argon2<'key> {
             version,
             params,
             secret: None,
-            #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), target_feature = "sse2"))]
+            #[cfg(all(
+                any(target_arch = "x86", target_arch = "x86_64"),
+                target_feature = "sse2"
+            ))]
             cpu_feat_avx2: avx2_cpuid::init(),
         }
     }
@@ -268,7 +277,10 @@ impl<'key> Argon2<'key> {
             version,
             params,
             secret: Some(secret),
-            #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), target_feature = "sse2"))]
+            #[cfg(all(
+                any(target_arch = "x86", target_arch = "x86_64"),
+                target_feature = "sse2"
+            ))]
             cpu_feat_avx2: avx2_cpuid::init(),
         })
     }
@@ -524,7 +536,10 @@ impl<'key> Argon2<'key> {
     }
 
     fn compress(&self, rhs: &Block, lhs: &Block) -> Block {
-        #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), target_feature = "sse2"))]
+        #[cfg(all(
+            any(target_arch = "x86", target_arch = "x86_64"),
+            target_feature = "sse2"
+        ))]
         {
             /// Enable AVX2 optimizations.
             #[target_feature(enable = "avx2")]
@@ -670,7 +685,10 @@ impl CustomizedPasswordHasher<PasswordHash> for Argon2<'_> {
             algorithm,
             version,
             params,
-            #[cfg(all(any(target_arch = "x86", target_arch = "x86_64"), target_feature = "sse2"))]
+            #[cfg(all(
+                any(target_arch = "x86", target_arch = "x86_64"),
+                target_feature = "sse2"
+            ))]
             cpu_feat_avx2: self.cpu_feat_avx2,
         }
         .hash_password_with_salt(password, salt)
